@@ -25,8 +25,11 @@ body[data-workspace] .workspace-nav {
 body[data-workspace] .workspace-header {
   grid-row: 1;
   grid-column: 2;
-  gap: 20px;
-  flex-wrap: wrap;
+  /* Two-row grid: logo + greeting share row 1, search + actions drop to row 2 */
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 18px 20px;
 }
 body[data-workspace] [data-workspace-panel] {
   grid-column: 2;
@@ -34,7 +37,17 @@ body[data-workspace] [data-workspace-panel] {
 body[data-workspace] .workspace-nav a { justify-content: flex-start; padding: 10px 14px; }
 body[data-workspace] .workspace-nav a .ws-icon { width: 16px; height: 16px; }
 
-.workspace-header .header-left { flex-basis: 100%; min-height: 60px; }
+/* ---- Greeting: right side of the logo row, level with the icon ---- */
+.workspace-header .logo { margin-bottom: 0; }
+.workspace-header .header-greeting {
+  display: flex;
+  align-items: baseline;
+  justify-self: end;
+  gap: 12px;
+  white-space: nowrap;
+}
+.workspace-header #greeting { font-size: 22px; line-height: 28px; }
+.workspace-header .date { flex-shrink: 0; }
 .workspace-header .header-search { min-width: 140px; }
 .workspace-header #searchInput { min-width: 0; width: 100%; font-size: 13px; }
 .workspace-nav { display: flex; align-items: center; padding: 4px; border: 1px solid var(--oat-light); background: var(--pure-white); border-radius: var(--radius-pill); flex-shrink: 0; gap: 3px; }
@@ -96,10 +109,12 @@ body[data-workspace="prompts"] .workspace-header, body[data-workspace="meetings"
   body[data-workspace] .workspace-nav a { justify-content: center; flex: 1; }
   .workspace-header { flex-wrap: wrap; }
   .workspace-header .header-left { flex: 1; }
-  .workspace-header .header-search { order: 4; max-width: none; flex-basis: 100%; }
+  .workspace-header .header-search { order: 0; max-width: none; }
 }
 @media (max-width: 600px) {
   .workspace-header { flex-direction: row; padding-bottom: 20px; gap: 16px; }
+  .workspace-header .header-greeting { grid-column: 1 / -1; justify-self: start; gap: 10px; }
+  .workspace-header #greeting { font-size: 19px; line-height: 24px; }
   .workspace-header .header-actions { position: static; margin: 0; gap: 6px; }
   .workspace-header .settings-btn { width: 36px; height: 36px; }
   .workspace-nav a { padding: 9px 12px; }
